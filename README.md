@@ -82,7 +82,50 @@ reactions remain private implementation details. Use `formula` as the label in
 the PySILLS interface; `phase_id` remains distinct where one formula has
 multiple polymorphs.
 
+### High-temperature subsystem coverage
+
+The bundled PHREEQC-derived extension applies above 25 °C through 200 °C
+(298.16 < T ≤ 473.16 K using PyPitzer's temperature convention). This is the
+import window. Predictive accuracy and useful concentration ranges depend on
+the system and saturating solid.
+
+The solubility benchmark covered 30–200 °C and converged for 170 eligible
+PyPscFit rows. Mean absolute chloride molality errors were 0.35% for
+NaCl–H₂O (35 rows), 1.15% for KCl–H₂O (35 rows), and 1.19% for
+NaCl–KCl–H₂O (100 rows, using the measured K/Na ratio). Overlap with the
+PHREEQC calibration data has not been established. See
+[`scripts/benchmark_solubility.py`](scripts/benchmark_solubility.py) to
+reproduce the comparison and plots.
+
+Additional binary systems with at least one high-temperature phase equilibrium:
+
+| System | Available solid phases |
+|---|---|
+| MgCl₂–H₂O | Bischofite |
+| CaSO₄–H₂O | Anhydrite, gypsum |
+| MgSO₄–H₂O | Hexahydrite, epsomite |
+| Na₂SO₄–H₂O | Thenardite, mirabilite |
+| K₂SO₄–H₂O | Arcanite |
+
+Additional mixed-salt systems with imported binary, `theta`, and `psi`
+interactions are listed below. Each still needs an applicable phase equilibrium
+for the measured solid and temperature.
+
+| Family | Salt pairs in water |
+|---|---|
+| Chloride–chloride | NaCl–CaCl₂, KCl–CaCl₂, NaCl–MgCl₂, CaCl₂–MgCl₂ |
+| Sulfate–sulfate | Na₂SO₄–K₂SO₄, Na₂SO₄–CaSO₄, Na₂SO₄–MgSO₄, K₂SO₄–CaSO₄, CaSO₄–MgSO₄ |
+| Chloride–sulfate | NaCl–Na₂SO₄, KCl–K₂SO₄, CaCl₂–CaSO₄, MgCl₂–MgSO₄ |
+
+KCl–MgCl₂–H₂O has a carnallite equilibrium and a `psi` term. Its
+K⁺–Mg²⁺ `theta` term defaults to zero. CaCl₂, FeCl₂, and FeSO₄ have
+binary interactions but no imported high-temperature pure-salt phase
+equilibria. These additional systems have not yet been benchmarked.
+
 ### Supported last-melting phases
+
+The ranges below describe phase-equilibrium records. Solution interaction
+coverage also depends on the aqueous species present.
 
 | Phase ID | Formula | Valid °C |
 |---|---|---:|
@@ -93,7 +136,8 @@ multiple polymorphs.
 | `CaCO3-6H2O` | CaCO3·6H2O | -90 to 25 |
 | `calcite` | CaCO3 | -90 to 25 |
 | `CaMg(CO3)2` | CaMg(CO3)2 | -90 to 25 |
-| `CaSO4` | CaSO4 | -90 to 25 |
+| `CaSO4` | CaSO4 | -90 to 200 |
+| `CaSO4-2H2O` | CaSO4·2H2O | above 25 to 200 |
 | `FeCl2-4H2O` | FeCl2·4H2O | -90 to 25 |
 | `FeCl2-6H2O` | FeCl2·6H2O | -90 to 25 |
 | `FeCO3` | FeCO3 | -90 to 25 |
@@ -101,9 +145,9 @@ multiple polymorphs.
 | `FeSO4-H2O` | FeSO4·H2O | -90 to 25 |
 | `H2O` | H2O | -90 to 25 |
 | `K2Mg(SO4)2-6H2O` | K2Mg(SO4)2·6H2O | -90 to 25 |
-| `K2SO4` | K2SO4 | -90 to 25 |
-| `KCl` | KCl | -90 to 300 |
-| `KCl-MgCl2-6H2O` | KCl·MgCl2·6H2O | -90 to 25 |
+| `K2SO4` | K2SO4 | -90 to 200 |
+| `KCl` | KCl | -90 to 200 |
+| `KCl-MgCl2-6H2O` | KCl·MgCl2·6H2O | -90 to 200 |
 | `KHCO3` | KHCO3 | -90 to 25 |
 | `LiCl` | LiCl | -90 to 25 |
 | `LiCl-2H2O` | LiCl·2H2O | -90 to 300 |
@@ -115,20 +159,20 @@ multiple polymorphs.
 | `Mg(HCO3)(OH)-2H2O` | Mg(HCO3)(OH)·2H2O | -90 to 25 |
 | `Mg5(CO3)4(OH)2-4H2O` | Mg5(CO3)4(OH)2·4H2O | -90 to 25 |
 | `MgCl2-12H2O` | MgCl2·12H2O | -90 to 25 |
-| `MgCl2-6H2O` | MgCl2·6H2O | -90 to 25 |
+| `MgCl2-6H2O` | MgCl2·6H2O | -90 to 200 |
 | `MgCl2-8H2O` | MgCl2·8H2O | -90 to 25 |
 | `MgCO3` | MgCO3 | -90 to 25 |
 | `MgCO3-5H2O` | MgCO3·5H2O | -90 to 25 |
 | `MgSO4-12H2O` | MgSO4·12H2O | -90 to 25 |
-| `MgSO4-6H2O` | MgSO4·6H2O | -90 to 25 |
-| `MgSO4-7H2O` | MgSO4·7H2O | -90 to 25 |
+| `MgSO4-6H2O` | MgSO4·6H2O | -90 to 200 |
+| `MgSO4-7H2O` | MgSO4·7H2O | -90 to 200 |
 | `Na2CO3-10H2O` | Na2CO3·10H2O | -90 to 25 |
 | `Na2CO3-7H2O` | Na2CO3·7H2O | -90 to 25 |
 | `Na2CO3-NaHCO3-2H2O` | Na2CO3·NaHCO3·2H2O | -90 to 25 |
 | `Na2Mg(SO4)2-4H2O` | Na2Mg(SO4)2·4H2O | -90 to 25 |
-| `Na2SO4` | Na2SO4 | -90 to 25 |
-| `Na2SO4-10H2O` | Na2SO4·10H2O | -90 to 25 |
-| `NaCl` | NaCl | -90 to 300 |
+| `Na2SO4` | Na2SO4 | -90 to 200 |
+| `Na2SO4-10H2O` | Na2SO4·10H2O | -90 to 200 |
+| `NaCl` | NaCl | -90 to 200 |
 | `NaCl-2H2O` | NaCl·2H2O | -90 to 25 |
 | `NaHCO3` | NaHCO3 | -90 to 25 |
 | `vaterite` | CaCO3 | -90 to 25 |
