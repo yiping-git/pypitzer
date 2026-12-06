@@ -147,7 +147,7 @@ coverage also depends on the aqueous species present.
 | `K2Mg(SO4)2-6H2O` | K2Mg(SO4)2·6H2O | -90 to 25 |
 | `K2SO4` | K2SO4 | -90 to 200 |
 | `KCl` | KCl | -90 to 200 |
-| `KCl-MgCl2-6H2O` | KCl·MgCl2·6H2O | -90 to 200 |
+| `KCl:MgCl2:6H2O` | KCl·MgCl2·6H2O | -90 to 200 |
 | `KHCO3` | KHCO3 | -90 to 25 |
 | `LiCl` | LiCl | -90 to 25 |
 | `LiCl-2H2O` | LiCl·2H2O | -90 to 300 |
@@ -176,6 +176,9 @@ coverage also depends on the aqueous species present.
 | `NaCl-2H2O` | NaCl·2H2O | -90 to 25 |
 | `NaHCO3` | NaHCO3 | -90 to 25 |
 | `vaterite` | CaCO3 | -90 to 25 |
+
+Carnallite is listed as `KCl:MgCl2:6H2O`. Existing inputs using
+`KCl-MgCl2-6H2O` still resolve to the same phase.
 
 The solver imposes both electroneutrality and the last-melting-phase
 equilibrium. Failure raises `ConvergenceError`; passing `raise_on_failure=False`

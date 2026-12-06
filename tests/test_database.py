@@ -6,6 +6,14 @@ import pytest
 from pypitzer._database import DATABASE_SHA256, ParameterRepository
 
 
+def test_carnallite_legacy_phase_id_resolves_to_canonical_reaction():
+    repository = ParameterRepository()
+    for temperature_k in (298.16, 373.16):
+        assert repository.phase_reaction(
+            "KCl:MgCl2:6H2O", temperature_k
+        ) == repository.phase_reaction("KCl-MgCl2-6H2O", temperature_k)
+
+
 def test_database_snapshot_checksum_and_counts():
     repository = ParameterRepository()
     assert hashlib.sha256(repository.path.read_bytes()).hexdigest() == DATABASE_SHA256

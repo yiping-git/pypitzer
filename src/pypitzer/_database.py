@@ -55,7 +55,9 @@ _EXCLUDED_PHASE_REACTIONS = {
     "b96c269e3255eeaa1ce21ce25ac454a029774c2ae8d2a88ebe80db69b7e4a0b7",
 }
 
+_CARNALLITE_PHASE_ID = "KCl:MgCl2:6H2O"
 _PHASE_ALIASES = {
+    "kcl-mgcl2-6h2o": _CARNALLITE_PHASE_ID,
     "ice": "H2O",
     "halite": "NaCl",
     "sylvite": "KCl",
@@ -168,7 +170,7 @@ class ParameterRepository:
         if isinstance(polymorph_data, dict) and polymorph_data:
             phase_id = str(next(iter(polymorph_data.values()))).lower()
         else:
-            phase_id = formula
+            phase_id = _CARNALLITE_PHASE_ID if formula == "KCl-MgCl2-6H2O" else formula
         return phase_id, formula
 
     def phases(self) -> tuple[PhaseRecord, ...]:
