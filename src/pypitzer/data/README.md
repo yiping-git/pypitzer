@@ -8,5 +8,10 @@ SQLite `mode=ro` with `PRAGMA query_only = ON`.
 - Database version: `2026.1`
 - SHA-256: `13a5c8ac3d6323218898ca85758f3ff67ba3235cd90148c492e4abf7aae2eadf`
 
-No database creation, editing, literature-import, or curation tooling is
-distributed with this package.
+The active runtime snapshot is `parameters-v2026.1-phreeqc.sqlite`. It
+extends the original with a benchmark subset of the USGS PHREEQC
+`pitzer.dat` for temperatures above 25 °C through a provisional 200 °C cap.
+The cap is an import policy, not a validation range for every record.
+Imported rows record the input file's SHA-256 in their reference fields.
+The import script in `scripts/import_phreeqc_pitzer.py` takes a writable
+copy of the original SQLite file and the source `pitzer.dat`.

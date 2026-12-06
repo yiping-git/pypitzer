@@ -14,7 +14,7 @@ def test_database_snapshot_checksum_and_counts():
             table: connection.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
             for table in ("binary_params", "ternary_params", "reaction")
         }
-    assert counts == {"binary_params": 96, "ternary_params": 123, "reaction": 70}
+    assert counts == {"binary_params": 107, "ternary_params": 139, "reaction": 79}
 
 
 def test_database_connection_is_read_only():

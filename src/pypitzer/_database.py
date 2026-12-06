@@ -15,8 +15,8 @@ from . import _equations
 from ._core import BinaryParam, Ion, LambdaParam, PitzerInput, PsiParam, ThetaParam, ZetaParam
 
 DATABASE_VERSION = "2026.1"
-DATABASE_SHA256 = "13a5c8ac3d6323218898ca85758f3ff67ba3235cd90148c492e4abf7aae2eadf"
-DEFAULT_DATABASE = Path(__file__).with_name("data") / "parameters-v2026.1.sqlite"
+DATABASE_SHA256 = "383acf1359d121aad713d41c9bf7092056c14ca6977493f1ca683708239db1fb"
+DEFAULT_DATABASE = Path(__file__).with_name("data") / "parameters-v2026.1-phreeqc.sqlite"
 
 
 class DatabaseError(RuntimeError):

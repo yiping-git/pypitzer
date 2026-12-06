@@ -21,7 +21,14 @@ def evaluate_coefficients(values: Sequence[float], temperature_k: float, equatio
     if equation == 1:
         return a[0] + a[1] * t + a[2] * t**2 + a[3] * t**3 + a[4] / t + a[5] * np.log(t) + a[6] / t**2
     if equation == 2:
-        return a[1] + a[2] * t + a[3] * t**2 + a[4] * t**3 + a[5] / t + a[6] * np.log(t) + a[7] / (t - 263.0) + a[8] / (680.0 - t)
+        # Lassin et al. (2015), Eq. 7. The database stores a1 through a8.
+        # Shorter bundled rows omit trailing zeros (for example, beta2).
+        a.extend([0.0] * (8 - len(a)))
+        return (
+            a[0] + a[1] * t + a[2] * t**2 + a[3] * t**3
+            + a[4] / t + a[5] * np.log(t)
+            + a[6] / (t - 263.0) + a[7] / (680.0 - t)
+        )
     if equation == 3:
         return a[0] + a[1] * t + a[2] / t + a[3] * np.log(t) + a[4] / (t - 263.0) + a[5] * t**2 + a[6] / (680.0 - t) + a[7] / (t - 227.0)
     if equation == 4:
@@ -32,6 +39,14 @@ def evaluate_coefficients(values: Sequence[float], temperature_k: float, equatio
         return float(log10_k * np.log(10.0))
     if equation == 6:
         return a[0] + a[1] * t + a[2] / t + a[3] * np.log(t) + a[4] / t**2 + a[5] * t**2
+    if equation == 7:
+        # PHREEQC PITZER temperature dependence.
+        tr = 298.15
+        return (
+            a[0] + a[1] * (1 / t - 1 / tr) + a[2] * np.log(t / tr)
+            + a[3] * (t - tr) + a[4] * (t**2 - tr**2)
+            + a[5] * (1 / t**2 - 1 / tr**2)
+        )
     raise ValueError(f"Unsupported parameter equation {equation}")
 
 

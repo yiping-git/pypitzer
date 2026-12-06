@@ -110,15 +110,34 @@ def test_missing_parameters_are_structured_and_optionally_printed(capsys):
     )
 
 
+def test_high_temperature_binary_coefficients_can_be_evaluated():
+    from pypitzer._database import ParameterRepository
+
+    model_input, _ = ParameterRepository().pitzer_input(
+        {"Na+": 1.0, "Cl-": 1.0}, 323.16
+    )
+    assert model_input.binary_params[0].beta2 == 0.0
+
+
+@pytest.mark.parametrize("temperature_c", [25.01, 50.0, 100.0, 200.0])
+def test_high_temperature_nacl_kcl_ratio_solve(temperature_c):
+    result = solve_fluid_inclusion(
+        FluidInclusionProblem({"K+": 2.0}, "KCl", temperature_c)
+    )
+    assert result.diagnostics.converged
+    assert result.molalities["K+"] / result.molalities["Na+"] == pytest.approx(2.0)
+    assert result.missing_parameters == ()
+
+
 def test_supported_phases_are_discoverable_for_pysills():
     phases = {phase.phase_id: phase for phase in supported_last_melting_phases()}
-    assert len(phases) == 46
+    assert len(phases) == 47
     assert phases["KCl"].formula == "KCl"
     assert phases["calcite"].formula == "CaCO3"
     assert phases["NaCl-2H2O"].formula == "NaCl·2H2O"
     assert phases["KCl-MgCl2-6H2O"].formula == "KCl·MgCl2·6H2O"
     assert phases["KCl"].temperature_min_c == pytest.approx(-90.0)
-    assert phases["KCl"].temperature_max_c == pytest.approx(300.0)
+    assert phases["KCl"].temperature_max_c == pytest.approx(200.0)
     assert {"calcite", "aragonite", "vaterite"} <= phases.keys()
 
 
