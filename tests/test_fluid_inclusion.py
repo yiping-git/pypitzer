@@ -134,7 +134,8 @@ def test_supported_phases_are_discoverable_for_pysills():
     assert len(phases) == 47
     assert phases["KCl"].formula == "KCl"
     assert phases["calcite"].formula == "CaCO3"
-    assert phases["NaCl-2H2O"].formula == "NaCl·2H2O"
+    assert phases["NaCl:2H2O"].formula == "NaCl·2H2O"
+    assert all("-" not in phase_id for phase_id in phases)
     assert phases["KCl:MgCl2:6H2O"].formula == "KCl·MgCl2·6H2O"
     assert "KCl-MgCl2-6H2O" not in phases
     assert phases["KCl"].temperature_min_c == pytest.approx(-90.0)

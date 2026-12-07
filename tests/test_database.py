@@ -14,6 +14,20 @@ def test_carnallite_legacy_phase_id_resolves_to_canonical_reaction():
         ) == repository.phase_reaction("KCl-MgCl2-6H2O", temperature_k)
 
 
+def test_all_legacy_hydrate_ids_resolve_to_canonical_reactions():
+    repository = ParameterRepository()
+    for phase in repository.phases():
+        if ":" in phase.phase_id:
+            temperature_k = phase.temperature_max_k
+            assert repository.phase_reaction(
+                phase.phase_id.replace(":", "-"), temperature_k
+            ) == repository.phase_reaction(phase.phase_id, temperature_k)
+
+    assert repository.phase_reaction("hydrohalite", 273.16) == repository.phase_reaction(
+        "NaCl:2H2O", 273.16
+    )
+
+
 def test_database_snapshot_checksum_and_counts():
     repository = ParameterRepository()
     assert hashlib.sha256(repository.path.read_bytes()).hexdigest() == DATABASE_SHA256

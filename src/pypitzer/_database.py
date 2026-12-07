@@ -55,13 +55,11 @@ _EXCLUDED_PHASE_REACTIONS = {
     "b96c269e3255eeaa1ce21ce25ac454a029774c2ae8d2a88ebe80db69b7e4a0b7",
 }
 
-_CARNALLITE_PHASE_ID = "KCl:MgCl2:6H2O"
 _PHASE_ALIASES = {
-    "kcl-mgcl2-6h2o": _CARNALLITE_PHASE_ID,
     "ice": "H2O",
     "halite": "NaCl",
     "sylvite": "KCl",
-    "hydrohalite": "NaCl-2H2O",
+    "hydrohalite": "NaCl:2H2O",
 }
 
 def charge_of(formula: str) -> int:
@@ -170,8 +168,8 @@ class ParameterRepository:
         if isinstance(polymorph_data, dict) and polymorph_data:
             phase_id = str(next(iter(polymorph_data.values()))).lower()
         else:
-            phase_id = _CARNALLITE_PHASE_ID if formula == "KCl-MgCl2-6H2O" else formula
-        return phase_id, formula
+            phase_id = formula
+        return phase_id.replace("-", ":"), formula
 
     def phases(self) -> tuple[PhaseRecord, ...]:
         """Return the curated phases available to fluid-inclusion calculations."""
@@ -207,7 +205,7 @@ class ParameterRepository:
     def phase_reaction(self, phase: str, temperature_k: float) -> Reaction:
         """Resolve a stable phase ID, formula, or supported alias to a reaction."""
         requested = phase.strip()
-        canonical = _PHASE_ALIASES.get(requested.lower(), requested)
+        canonical = _PHASE_ALIASES.get(requested.lower(), requested).replace("-", ":")
         known = {record.phase_id.lower(): record.phase_id for record in self.phases()}
         resolved_id = known.get(canonical.lower())
         if resolved_id is None:
