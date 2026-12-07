@@ -84,16 +84,16 @@ multiple polymorphs.
 
 ### High-temperature subsystem coverage
 
-The bundled PHREEQC-derived extension applies above 25 °C through 200 °C
-(298.16 < T ≤ 473.16 K using PyPitzer's temperature convention). This is the
-import window. Predictive accuracy and useful concentration ranges depend on
-the system and saturating solid.
+The bundled high-temperature extension covers above 25 °C through 200 °C
+(298.16 < T ≤ 473.16 K using PyPitzer's temperature convention).
+Predictive accuracy and useful concentration ranges depend on the system
+and saturating solid.
 
 The solubility benchmark covered 30–200 °C and converged for 170 eligible
-PyPscFit rows. Mean absolute chloride molality errors were 0.35% for
+observations. Mean absolute chloride molality errors were 0.35% for
 NaCl–H₂O (35 rows), 1.15% for KCl–H₂O (35 rows), and 1.19% for
 NaCl–KCl–H₂O (100 rows, using the measured K/Na ratio). Overlap with the
-PHREEQC calibration data has not been established. See
+model calibration data has not been established. See
 [`scripts/benchmark_solubility.py`](scripts/benchmark_solubility.py) to
 reproduce the comparison and plots.
 
